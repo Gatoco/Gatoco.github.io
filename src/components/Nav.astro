@@ -14,16 +14,16 @@ const links = [
   <div
     class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
   >
-    <a href="/" class="flex items-center gap-2">
+    <a href="/" class="flex shrink-0 items-center gap-2">
       <span class="signal"></span>
       <span class="dot text-base leading-none">{site.name.toLowerCase()}</span>
     </a>
-    <nav aria-label="Principal" class="flex items-center gap-3 sm:gap-1">
+    <nav aria-label="Principal" class="flex items-center gap-2.5 sm:gap-1">
       {
         links.map((l) => (
           <a
             href={l.href}
-            class="label text-[0.58rem] tracking-[0.12em] text-mute transition-colors hover:text-text sm:px-3 sm:py-1.5 sm:text-[0.68rem] sm:tracking-[0.18em]"
+            class="label whitespace-nowrap text-[0.58rem] tracking-[0.1em] text-mute transition-colors hover:text-text sm:px-3 sm:py-1.5 sm:text-[0.68rem] sm:tracking-[0.18em]"
           >
             {l.label}
           </a>
@@ -31,10 +31,9 @@ const links = [
       }
       <a
         href={site.github}
-        class="label ml-1 border border-line px-2.5 py-1.5 text-text transition-colors hover:border-accent hover:text-accent"
+        class="label ml-1 hidden whitespace-nowrap border border-line px-2.5 py-1.5 text-text transition-colors hover:border-accent hover:text-accent sm:block"
       >
-        <span class="sm:hidden">GH</span>
-        <span class="hidden sm:inline">GitHub </span>↗
+        GitHub ↗
       </a>
     </nav>
   </div>
