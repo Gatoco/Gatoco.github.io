@@ -1,0 +1,39 @@
+---
+import { site } from "../config";
+---
+
+<footer class="mt-6 border-t border-line">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-7 px-5 py-10 sm:flex-row sm:items-end sm:px-8"
+  >
+    <div>
+      <p class="flex items-center gap-2">
+        <span class="signal"></span>
+        <span class="dot text-sm leading-none">{site.name.toLowerCase()}</span>
+      </p>
+      <p class="mt-3 max-w-sm font-mono text-[0.72rem] leading-relaxed text-mute">
+        © {new Date().getFullYear()} {site.name}. Astro y GitHub Pages.
+      </p>
+    </div>
+    <nav aria-label="Pie" class="flex flex-wrap gap-x-5 gap-y-3">
+      <a
+        href={`mailto:${site.email}`}
+        class="label text-text transition-colors hover:text-accent"
+      >
+        Correo ↗
+      </a>
+      <a
+        href={site.github}
+        class="label text-mute transition-colors hover:text-text"
+      >
+        GitHub ↗
+      </a>
+      <a
+        href="/privacy/"
+        class="label text-mute transition-colors hover:text-text"
+      >
+        Privacidad
+      </a>
+    </nav>
+  </div>
+</footer>

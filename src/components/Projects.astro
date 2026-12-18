@@ -1,0 +1,94 @@
+---
+import { site } from "../config";
+---
+
+<section id="proyectos" class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+  <div
+    data-reveal
+    class="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b border-line pb-4"
+  >
+    <span class="flex items-center gap-2 font-mono text-xs text-accent">
+      <span class="signal"></span>01
+    </span>
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+      Lo que he construido
+    </h2>
+    <a
+      href={`${site.github}?tab=repositories`}
+      class="label hidden text-mute transition-colors hover:text-accent sm:ml-auto sm:block"
+    >
+      Todos los repositorios ↗
+    </a>
+  </div>
+
+  <ul class="border-t border-line">
+    {
+      site.projects.map((p, i) => (
+        <li
+          data-reveal
+          style={`--d:${Math.min(i, 3)}`}
+          class:list={[
+            "group grid gap-4 border-b border-line border-l-2 border-l-transparent py-6 pl-4 pr-1 transition-colors hover:bg-surface hover:border-l-accent sm:grid-cols-[3rem_1fr_auto] sm:gap-6 sm:py-7",
+            p.featured && "sm:py-9",
+          ]}
+        >
+          <div class="flex items-center gap-3 sm:block">
+            <span class="font-mono text-xs text-mute transition-colors group-hover:text-accent">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+          </div>
+
+          <div>
+            {p.featured && (
+              <p class="label mb-2 flex items-center gap-2 text-[0.6rem] text-accent">
+                <span class="signal"></span>
+                Destacado
+              </p>
+            )}
+            <h3
+              class:list={[
+                "font-bold tracking-tight",
+                p.featured ? "text-2xl sm:text-[1.9rem]" : "text-lg sm:text-xl",
+              ]}
+            >
+              {p.name}
+            </h3>
+            <p
+              class:list={[
+                "mt-2 leading-relaxed text-mute",
+                p.featured ? "max-w-2xl text-[0.98rem]" : "max-w-2xl text-[0.92rem]",
+              ]}
+            >
+              {p.blurb}
+            </p>
+            <ul class="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.68rem] uppercase tracking-wider text-mute">
+              {p.tags.map((t, ti) => (
+                <li class="flex items-center gap-2">
+                  {ti > 0 && <span class="text-[#4a4a4a]">/</span>}
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:flex-col sm:items-end sm:justify-center">
+            <a
+              href={p.code}
+              class="label border-b border-transparent pb-0.5 text-text transition-colors hover:border-accent hover:text-accent"
+            >
+              Código ↗
+            </a>
+            {p.demo && (
+              <a
+                href={p.demo}
+                class="label border-b border-transparent pb-0.5 text-mute transition-colors hover:border-accent hover:text-accent"
+              >
+                Demo ↗
+              </a>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,39 @@
+---
+import { site } from "../config";
+const { server } = site;
+---
+
+<section id="servidor" class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+  <div
+    data-reveal
+    class="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b border-line pb-4"
+  >
+    <span class="flex items-center gap-2 font-mono text-xs text-accent">
+      <span class="signal"></span>03
+    </span>
+    <h2 class="max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
+      {server.title}
+    </h2>
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+    <div data-reveal class="space-y-5 text-[1.02rem] leading-relaxed text-mute">
+      {server.text.map((t) => <p>{t}</p>)}
+    </div>
+    <div data-reveal style="--d:1" class="border border-line bg-surface">
+      <h3 class="label border-b border-line px-4 py-2.5 text-mute">
+        Lo que corre ahí
+      </h3>
+      <ul class="divide-y divide-line-soft">
+        {
+          server.runs.map((r) => (
+            <li class="flex gap-3 px-4 py-2.5 text-[0.92rem]">
+              <span class="font-mono text-xs leading-5 text-accent">&gt;</span>
+              <span>{r}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+---
+import { site } from "../config";
+
+const bars = Array.from({ length: 26 }, (_, i) => ({
+  lit: i % 6 === 2 ? "1" : i % 9 === 5 ? "2" : undefined,
+}));
+---
+
+<section class="mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
+  <div class="grid items-start gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+    <div>
+      <p class="label flex items-center gap-2.5 text-mute">
+        <span class="signal"></span>
+        Portafolio / 2026
+      </p>
+      <h1
+        data-reveal
+        style="--d:1"
+        class="dot mt-6 text-[1.95rem] leading-[1] sm:text-[3rem] sm:leading-[0.98] lg:text-[3.6rem]"
+      >
+        {
+          site.headline.map((line, i) => (
+            <span class:list={["block", i === site.headline.length - 1 && "text-accent"]}>
+              {line}
+            </span>
+          ))
+        }
+      </h1>
+      <p
+        data-reveal
+        style="--d:2"
+        class="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-mute"
+      >
+        {site.intro}
+      </p>
+      <div data-reveal style="--d:3" class="mt-9 flex flex-wrap gap-2.5">
+        <a
+          href="#proyectos"
+          class="label bg-text px-5 py-3 text-bg transition-colors hover:bg-accent hover:text-bg"
+        >
+          Ver proyectos
+        </a>
+        <a
+          href={site.github}
+          class="label border border-line px-5 py-3 text-text transition-colors hover:border-accent hover:text-accent"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+
+    <aside
+      data-reveal
+      style="--d:3"
+      aria-label="Datos del servidor"
+      class="border border-line bg-surface"
+    >
+      <div
+        class="flex items-center justify-between border-b border-line px-4 py-2.5"
+      >
+        <span class="label text-mute">T420 // status</span>
+        <span class="signal signal-live"></span>
+      </div>
+      <dl class="divide-y divide-line-soft font-mono text-[0.78rem]">
+        {
+          site.facts.map(([k, v]) => (
+            <div class="flex gap-4 px-4 py-2">
+              <dt class="w-[5.5rem] shrink-0 text-mute">{k}</dt>
+              <dd class="text-text/90">{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="border-t border-line px-4 py-3.5">
+        <div class="glyph" aria-hidden="true">
+          {bars.map((b) => <span data-lit={b.lit} />)}
+        </div>
+      </div>
+      <div class="border-t border-line px-4 py-2.5 font-mono text-[0.78rem]">
+        <span class="text-accent">$</span> uptime<span class="caret"></span>
+      </div>
+    </aside>
+  </div>
+</section>

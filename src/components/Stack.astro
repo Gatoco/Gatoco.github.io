@@ -1,0 +1,43 @@
+---
+import { site } from "../config";
+const letters = ["A", "B", "C", "D"];
+---
+
+<section id="stack" class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+  <div
+    data-reveal
+    class="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b border-line pb-4"
+  >
+    <span class="flex items-center gap-2 font-mono text-xs text-accent">
+      <span class="signal"></span>02
+    </span>
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+      Con qué trabajo
+    </h2>
+  </div>
+
+  <div class="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+    {
+      site.stack.map((g, i) => (
+        <div data-reveal style={`--d:${i}`} class="border-b border-r border-line">
+          <div class="flex items-baseline gap-2 border-b border-line-soft px-4 py-3">
+            <span class="font-mono text-[0.68rem] text-accent">{letters[i]}</span>
+            <h3 class="label text-mute">{g.title}</h3>
+          </div>
+          <ul>
+            {g.items.map((it, ii) => (
+              <li
+                class:list={[
+                  "px-4 py-2.5 text-[0.92rem]",
+                  ii > 0 && "border-t border-line-soft",
+                ]}
+              >
+                {it}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
